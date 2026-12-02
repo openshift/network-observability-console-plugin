@@ -115,7 +115,7 @@
     "@patternfly/react-topology": "4.93.6",
     "axios": "^1.18.1",
     "i18next": "^21.8.14",
-    "i18next-http-backend": "^1.0.21",
+    "i18next-http-backend": "^4.0.0",
     "murmurhash-js": "^1.0.0",
     "percentile": "^1.6.0",
     "port-numbers": "^6.0.1",
