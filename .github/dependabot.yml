@@ -1,0 +1,118 @@
+# Dependabot config
+version: 2
+updates:
+  - package-ecosystem: "gomod"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      k8s:
+        applies-to: version-updates
+        patterns:
+          - "k8s.io/*"
+
+  - package-ecosystem: "npm"
+    directory: "/web"
+    allow:
+      - dependency-type: "direct"
+    schedule:
+      interval: "weekly"
+    groups:
+      cypress-npm:
+        applies-to: version-updates
+        patterns:
+          - "cypress"
+    ignore:
+      # OpenShift Console plugin: patch-only (must stay aligned)
+      - dependency-name: "@openshift-console/dynamic-plugin-sdk"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@openshift/dynamic-plugin-sdk"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "react-router"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "react-router-dom"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "react-i18next"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "i18next"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@patternfly/*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "mobx"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # Unrelated to Console, special-cased
+      - dependency-name: "cypress"
+        update-types: ["version-update:semver-major"] # breaking changes in cypress 16, such as removal of cy.exec
+      - dependency-name: "port-numbers" # completely freeze port-numbers (v6 works well, is simple & stable, and pulls nothing; v7 is node-only; v8 has too frequent updates)
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    ignore:
+      - dependency-name: "library/golang"
+    groups:
+      cypress-docker:
+        applies-to: version-updates
+        patterns:
+          - "cypress/*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+
+  - package-ecosystem: "npm"
+    directory: "/web"
+    target-branch: "main-pf5"
+    allow:
+      - dependency-type: "direct"
+    schedule:
+      interval: "monthly"
+    groups:
+      cypress-npm:
+        applies-to: version-updates
+        patterns:
+          - "cypress"
+    ignore:
+      # same as above, duplicated for main-pf5
+      - dependency-name: "@openshift-console/dynamic-plugin-sdk"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@openshift/dynamic-plugin-sdk"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "react-router"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "react-router-dom"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "react-i18next"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "i18next"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@patternfly/*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "mobx"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "cypress"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "port-numbers"
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    target-branch: "main-pf5"
+    schedule:
+      interval: "monthly"
+    ignore:
+      - dependency-name: "library/golang"
+    groups:
+      cypress-docker:
+        applies-to: version-updates
+        patterns:
+          - "cypress/*"

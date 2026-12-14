@@ -159,8 +159,8 @@ fmt-frontend: i18n ## Run frontend i18n and fmt
 
 .PHONY: lint-frontend
 lint-frontend: ## Lint frontend code
-	@echo "### Linting frontend code"
-	cd web && npm run lint
+	@echo "### Linting frontend code, and make sure cypress code compiles"
+	cd web && npm run lint && npm run cypress:compile
 
 .PHONY: test-frontend
 test-frontend: ## Test frontend using jest
@@ -186,8 +186,11 @@ lint-backend: prereqs ## Lint backend code
 .PHONY: test-backend
 test-backend: ## Test backend using go test
 	@echo "### Testing backend"
-	# Limit to cmd/pkg — scripts/ (e.g. gen-health-rule-defaults) and web/node_modules are not backend packages.
-	go test ./cmd/... ./pkg/... -coverpkg=./cmd/...,./pkg/... -coverprofile cover.out
+	go test $(GO_TEST_FLAGS) ./cmd/... ./pkg/... -coverpkg=./cmd/...,./pkg/... -coverprofile cover.out
+
+.PHONY: test-race-backend
+test-race-backend: GO_TEST_FLAGS=-race
+test-race-backend: test-backend ## Test backend using go test -race
 
 ##@ Performance Testing
 
@@ -287,13 +290,12 @@ tar-image: image-build ## Build single arch (amd64) and save as a tar
 	mkdir -p ./out
 ifeq (${STANDALONE}, true)
 	$(OCI_BIN) save -o out/image-standalone.tar $(IMAGE)
-	echo $(IMAGE) > ./out/name-standalone
 else
 	$(OCI_BIN) save -o out/image.tar $(IMAGE)
-	echo $(IMAGE) > ./out/name
 endif
 
 include .mk/cypress.mk
 include .mk/shortcuts.mk
 include .mk/standalone.mk
 include .mk/static.mk
+include .mk/headlamp.mk
